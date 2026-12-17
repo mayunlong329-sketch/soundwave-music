@@ -1,0 +1,100 @@
+{
+  "name": "soundwave-music",
+  "productName": "声浪音乐 SoundWave",
+  "description": "声浪音乐 — 免费合法音源、全球音乐电台与本地无损音乐桌面播放器",
+  "version": "1.0.0",
+  "author": "SoundWave",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.mjs",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:web": "tsc -b && vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "electron:dev": "npm run build:electron && node scripts/dev-electron.mjs",
+    "start": "npm run build && electron .",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "music-metadata": "^13.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.soundwave.music",
+    "productName": "SoundWave",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "声浪音乐",
+      "artifactName": "SoundWave-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "SoundWave-Portable-${version}.exe"
+    },
+    "linux": {
+      "category": "Audio",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}
